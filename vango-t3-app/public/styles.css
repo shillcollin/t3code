@@ -1,0 +1,15 @@
+/* This file will be replaced by Tailwind CSS output during build */
+/* Run 'vango dev' to compile Tailwind styles */
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.dark {
+  color-scheme: dark;
+}
