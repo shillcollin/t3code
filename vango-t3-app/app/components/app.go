@@ -3,8 +3,8 @@ package components
 import (
 	"context"
 
-	"github.com/pingdotgg/t3code-vango/internal/client"
 	"github.com/pingdotgg/t3code-vango/internal/domain"
+	"github.com/pingdotgg/t3code-vango/internal/orchestration"
 	"github.com/vango-go/vango"
 	. "github.com/vango-go/vango/el"
 	"github.com/vango-go/vango/setup"
@@ -16,11 +16,11 @@ func App(p vango.NoProps) vango.Component {
 		selectedThread := setup.Signal(&s, domain.ThreadId(""))
 
 		snapshotResource := setup.Resource(&s, func(loadCtx context.Context) (*domain.OrchestrationReadModel, error) {
-			ws, err := client.GetSharedClientCtx(loadCtx)
+			orch, err := orchestration.GetSharedOrchestrator()
 			if err != nil {
 				return nil, err
 			}
-			return ws.GetSnapshot(loadCtx)
+			return orch.Store.GetSnapshot()
 		})
 
 		s.Effect(func() vango.Cleanup {
@@ -38,15 +38,12 @@ func App(p vango.NoProps) vango.Component {
 		})
 
 		s.OnMount(func() vango.Cleanup {
-			ws, err := client.GetSharedClient()
-			if err != nil || ws == nil {
-				return nil
-			}
-
-			stream, err := ws.SubscribeEvents(context.Background())
+			orch, err := orchestration.GetSharedOrchestrator()
 			if err != nil {
 				return nil
 			}
+
+			stream := orch.SubscribeEvents()
 
 			return vango.Subscribe(stream, func(evt domain.OrchestrationEvent) {
 				if evt.Type == domain.EventTypeThreadMessageSent && evt.Message != nil {

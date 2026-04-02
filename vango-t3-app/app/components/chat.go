@@ -3,8 +3,8 @@ package components
 import (
 	"context"
 
-	"github.com/pingdotgg/t3code-vango/internal/client"
 	"github.com/pingdotgg/t3code-vango/internal/domain"
+	"github.com/pingdotgg/t3code-vango/internal/orchestration"
 	"github.com/vango-go/vango"
 	. "github.com/vango-go/vango/el"
 	"github.com/vango-go/vango/setup"
@@ -24,7 +24,7 @@ func ChatArea(p ChatProps) vango.Component {
 				if text == "" {
 					return struct{}{}, nil
 				}
-				ws, err := client.GetSharedClient()
+				orch, err := orchestration.GetSharedOrchestrator()
 				if err != nil {
 					return struct{}{}, err
 				}
@@ -36,17 +36,17 @@ func ChatArea(p ChatProps) vango.Component {
 
 				cmd := domain.ClientThreadTurnStartCommand{
 					Type:      "thread.turn.start",
-					CommandId: domain.CommandId(client.GenerateId("cmd_")),
+					CommandId: domain.CommandId(orchestration.GenerateId("cmd_")),
 					ThreadId:  thread.ID,
 					Message: domain.ClientThreadTurnStartCommandMessage{
-						MessageId:   domain.MessageId(client.GenerateId("msg_")),
+						MessageId:   domain.MessageId(orchestration.GenerateId("msg_")),
 						Role:        "user",
 						Text:        text,
 						Attachments: []interface{}{},
 					},
 				}
 
-				return struct{}{}, ws.DispatchCommand(ctx, cmd)
+				return struct{}{}, orch.DispatchCommand(ctx, cmd)
 			},
 			vango.DropWhileRunning(),
 		)

@@ -1,8 +1,113 @@
 {
   "manifestVersion": "1.0",
   "anchorFormatVersion": "1.0",
-  "toolVersion": "0.0.3",
-  "buildSchema": "",
-  "primitives": {},
+  "toolVersion": "1.0.0",
+  "buildSchema": "bs:v1:e3b0c44298fc",
+  "primitives": {
+    "github.com/pingdotgg/t3code-vango/app/components.App#setup0.local.effect@0": {
+      "stableID": "4e1ae476",
+      "class": "local",
+      "kind": "effect",
+      "codecFingerprint": "fp:v1:bb2c9bbd8e42d1c77679ba12b77cdd888a502ceddd40605a33803cabc6da2578",
+      "persisted": false,
+      "debugName": "snapshotResource",
+      "source": {
+        "file": "app/components/app.go",
+        "line": 26,
+        "col": 3
+      }
+    },
+    "github.com/pingdotgg/t3code-vango/app/components.App#setup0.local.onmount@0": {
+      "stableID": "5205b9f8",
+      "class": "local",
+      "kind": "onmount",
+      "codecFingerprint": "fp:v1:bb2c9bbd8e42d1c77679ba12b77cdd888a502ceddd40605a33803cabc6da2578",
+      "persisted": false,
+      "debugName": "snapshotResource",
+      "source": {
+        "file": "app/components/app.go",
+        "line": 40,
+        "col": 3
+      }
+    },
+    "github.com/pingdotgg/t3code-vango/app/components.App#setup0.local.resource@0": {
+      "stableID": "e956d479",
+      "class": "local",
+      "kind": "resource",
+      "codecFingerprint": "fp:v1:931a1b20096e55c883e6016f6403741d7ce0e21edd3fe696e30446db252c04d1",
+      "persisted": false,
+      "debugName": "snapshotResource",
+      "source": {
+        "file": "app/components/app.go",
+        "line": 18,
+        "col": 23
+      }
+    },
+    "github.com/pingdotgg/t3code-vango/app/components.App#setup0.local.signal@0": {
+      "stableID": "f446efcb",
+      "class": "local",
+      "kind": "signal",
+      "codecFingerprint": "fp:v1:446a541a604eaeb4e6b770f87fd2815b3bfac007c0a2e92f7e342593fc6591a8",
+      "persisted": false,
+      "debugName": "threads",
+      "source": {
+        "file": "app/components/app.go",
+        "line": 15,
+        "col": 14
+      }
+    },
+    "github.com/pingdotgg/t3code-vango/app/components.App#setup0.local.signal@1": {
+      "stableID": "b51a795c",
+      "class": "local",
+      "kind": "signal",
+      "codecFingerprint": "fp:v1:79be9ff67f39c6b418d6cf6fda27e73c2ba1fd26cbe0a15da1afb9351f2ece4b",
+      "persisted": false,
+      "debugName": "selectedThread",
+      "source": {
+        "file": "app/components/app.go",
+        "line": 16,
+        "col": 21
+      }
+    },
+    "github.com/pingdotgg/t3code-vango/app/components.ChatArea#setup0.local.action@0": {
+      "stableID": "22477b53",
+      "class": "local",
+      "kind": "action",
+      "codecFingerprint": "fp:v1:d7d7e96309bd7c12dc347481a0351d84a6b18616037a2252686623c854502123",
+      "persisted": false,
+      "debugName": "submitAction",
+      "source": {
+        "file": "app/components/chat.go",
+        "line": 22,
+        "col": 19
+      }
+    },
+    "github.com/pingdotgg/t3code-vango/app/components.ChatArea#setup0.local.effect@0": {
+      "stableID": "66bd7438",
+      "class": "local",
+      "kind": "effect",
+      "codecFingerprint": "fp:v1:bb2c9bbd8e42d1c77679ba12b77cdd888a502ceddd40605a33803cabc6da2578",
+      "persisted": false,
+      "debugName": "submitAction",
+      "source": {
+        "file": "app/components/chat.go",
+        "line": 54,
+        "col": 3
+      }
+    },
+    "github.com/pingdotgg/t3code-vango/app/components.ChatArea#setup0.local.signal@0": {
+      "stableID": "94010b27",
+      "class": "local",
+      "kind": "signal",
+      "codecFingerprint": "fp:v1:30a63eee6dca6c358b70d73211e051d443c38b6afee573489505c9b7d3b8dcbf",
+      "persisted": false,
+      "debugName": "composerInput",
+      "source": {
+        "file": "app/components/chat.go",
+        "line": 20,
+        "col": 20
+      }
+    }
+  },
   "sessionKeys": {}
 }
